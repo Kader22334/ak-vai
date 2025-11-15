@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S1x Vip Prediction - Color Prediction</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ===== আগের সমস্ত CSS ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:linear-gradient(135deg,#1a0033 0%,#330066 50%,#1a0033 100%); color:#fff; min-height:100vh; overflow-x:hidden; }
+.container { max-width:100%; height:100vh; display:flex; flex-direction:column; position:relative; }
+.header { background:linear-gradient(90deg,#1a0033 0%,#4a0080 50%,#1a0033 100%); padding:15px 20px; display:flex; align-items:center; justify-content:space-between; border-bottom:3px solid #ff00ff; box-shadow:0 4px 20px rgba(255,0,255,0.3); }
+.app-icon { width:50px; height:50px; border-radius:10px; background:url('https://i.supaimg.com/f366ce3f-20e6-48b5-a8ba-a5345275f095.jpg') center/cover; box-shadow:0 0 20px rgba(255,0,255,0.6); }
+.header-title { flex:1; text-align:center; margin:0 20px; }
+.header-title h1 { font-size:24px; font-weight:bold; color:#ff00ff; text-shadow:0 0 15px rgba(255,0,255,0.7); margin:0; }
+.header-title p { font-size:12px; color:#ffff00; margin:5px 0 0 0; text-shadow:0 0 8px rgba(255,255,0,0.5); }
+.header-buttons { display:flex; gap:10px; }
+.header-btn { width:45px; height:45px; border-radius:50%; border:2px solid #ff00ff; background:rgba(255,0,255,0.1); color:#ff00ff; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; transition:all 0.3s ease; }
+.header-btn:hover { background:rgba(255,0,255,0.3); box-shadow:0 0 20px rgba(255,0,255,0.7); }
+.main-content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; position:relative; }
+.period-info { text-align:center; margin-bottom:30px; }
+.period-label { font-size:12px; color:#ffff00; text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; }
+.period-number { font-size:28px; font-weight:bold; color:#ff00ff; font-family:'Courier New',monospace; letter-spacing:3px; text-shadow:0 0 15px rgba(255,0,255,0.6); }
+.timer-section { text-align:center; margin-bottom:40px; }
+.timer-label { font-size:12px; color:#ffff00; margin-bottom:10px; }
+.timer { font-size:48px; font-weight:bold; color:#00ffff; font-family:'Courier New',monospace; text-shadow:0 0 25px rgba(0,255,255,0.7); }
+.prediction-box { width:280px; height:280px; border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:40px; box-shadow:0 10px 40px rgba(0,0,0,0.7); border:3px solid #ff00ff; position:relative; overflow:hidden; }
+.prediction-box::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:linear-gradient(135deg,rgba(255,0,255,0.15) 0%,transparent 100%); pointer-events:none; }
+.prediction-content { position:relative; z-index:2; text-align:center; }
+.prediction-color { font-size:36px; font-weight:bold; margin-bottom:15px; text-shadow:0 0 15px rgba(255,0,255,0.7); }
+.prediction-number { font-size:72px; font-weight:bold; color:#ffff00; font-family:'Courier New',monospace; text-shadow:0 0 25px rgba(255,255,0,0.8); }
+.prediction-box.red { background:linear-gradient(135deg,rgba(255,0,0,0.25) 0%,rgba(139,0,0,0.25) 100%); }
+.prediction-box.red .prediction-color { color:#ff3333; }
+.prediction-box.green { background:linear-gradient(135deg,rgba(0,255,100,0.25) 0%,rgba(0,200,100,0.25) 100%); }
+.prediction-box.green .prediction-color { color:#00ff64; }
+.prediction-box.violet { background:linear-gradient(135deg,rgba(200,0,255,0.25) 0%,rgba(100,0,200,0.25) 100%); }
+.prediction-box.violet .prediction-color { color:#c800ff; }
+.action-buttons { display:flex; gap:15px; margin-bottom:30px; flex-wrap:wrap; justify-content:center; }
+.action-btn { padding:12px 25px; border:2px solid #ff00ff; background:rgba(255,0,255,0.1); color:#ff00ff; border-radius:8px; cursor:pointer; font-size:14px; font-weight:bold; transition:all 0.3s ease; display:flex; align-items:center; gap:8px; text-decoration:none; }
+.action-btn:hover { background:rgba(255,0,255,0.3); box-shadow:0 0 20px rgba(255,0,255,0.7); transform:translateY(-2px); }
+.action-btn.primary { background:linear-gradient(135deg,#ff00ff 0%,#cc00cc 100%); color:#000; border-color:#ff00ff; }
+.action-btn.primary:hover { box-shadow:0 0 25px rgba(255,0,255,0.9); }
+.footer { background:rgba(0,0,0,0.4); padding:15px 20px; display:flex; justify-content:center; gap:20px; border-top:1px solid rgba(255,0,255,0.4); flex-wrap:wrap; }
+.footer-link { display:flex; align-items:center; gap:8px; padding:8px 15px; background:rgba(255,0,255,0.1); border:1px solid #ff00ff; border-radius:6px; color:#ff00ff; text-decoration:none; cursor:pointer; transition:all 0.3s ease; font-size:13px; }
+.footer-link:hover { background:rgba(255,0,255,0.3); box-shadow:0 0 15px rgba(255,0,255,0.7); }
+.toast { position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; background: rgba(0,0,0,0.9); color: #fff; border-radius: 8px; border-left: 4px solid #ff00ff; opacity: 0; transform: translateX(400px); transition: all 0.3s ease; z-index: 1000; max-width: 300px; }
+.toast.show { opacity:1; transform:translateX(0); }
+.toast.success { border-left-color:#00ff64; }
+.toast.error { border-left-color:#ff3333; }
+.toast.info { border-left-color:#00ffff; }
+@media (max-width:600px){ .header-title h1{ font-size:18px; } .prediction-box{ width:220px; height:220px; } .prediction-number{ font-size:56px; } .timer{ font-size:36px; } .action-buttons{ gap:10px; } .action-btn{ padding:10px 15px; font-size:12px; } }
+</style>
+</head>
+<body>
+
+<div class="container" id="mainContainer" style="display:none;">
+    <!-- Header -->
+    <div class="header">
+        <div class="app-icon" id="appIcon"></div>
+        <div class="header-title">
+            <h1>Arif Vip Prediction</h1>
+            <p>VIP Color Prediction @abdulkader097</p>
+        </div>
+        <div class="header-buttons">
+            <button class="header-btn" id="serverBtn" title="Server Status"><i class="fas fa-server"></i></button>
+            <button class="header-btn" id="settingsBtn" title="Settings"><i class="fas fa-cog"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Period Info -->
+        <div class="period-info">
+            <div class="period-label">Current Period (UTC)</div>
+            <div class="period-number" id="periodNumber">20251113100010290</div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer-section">
+            <div class="timer-label">Next in</div>
+            <div class="timer" id="timerText">00:60</div>
+        </div>
+
+        <!-- Prediction Box -->
+        <div class="prediction-box" id="predictionBox">
+            <div class="prediction-content">
+                <div class="prediction-color" id="predictionColor">GREEN</div>
+                <div class="prediction-number" id="predictionNumber">4</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="https://dkwin9.com/#/register?invitationCode=54444102577" class="action-btn primary" target="_blank"><i class="fas fa-user-plus"></i> Register</a>
+            <a href="https://t.me/Premium7_75" class="action-btn" target="_blank"><i class="fab fa-telegram"></i> Join Channel</a>
+            <button class="action-btn" id="adminBtn"><i class="fas fa-envelope"></i> Admin Inbox</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <a href="https://t.me/ARIFvai167" class="footer-link" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+        <a href="https://dkwin9.com/#/register?invitationCode=54444102577" class="footer-link" target="_blank"><i class="fas fa-link"></i> Register</a>
+        <button class="footer-link" id="adminLinkBtn"><i class="fas fa-user-tie"></i> Admin</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyCxUtOPf13Pb_mP4dRTJmYTLxGTWk9Yjd4",
+    authDomain: "app-e4d5f.firebaseapp.com",
+    databaseURL: "https://app-e4d5f-default-rtdb.firebaseio.com",
+    projectId: "app-e4d5f",
+    storageBucket: "app-e4d5f.firebasestorage.app",
+    messagingSenderId: "531741176721",
+    appId: "1:531741176721:web:35d58df8bc78bd94b92030",
+    measurementId: "G-89P68RCFVR"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const periodNumberEl = document.getElementById('periodNumber');
+const timerText = document.getElementById('timerText');
+const predictionBox = document.getElementById('predictionBox');
+const predictionColor = document.getElementById('predictionColor');
+const predictionNumber = document.getElementById('predictionNumber');
+const toastEl = document.getElementById('toast');
+const serverBtn = document.getElementById('serverBtn');
+const adminBtn = document.getElementById('adminBtn');
+const adminLinkBtn = document.getElementById('adminLinkBtn');
+const appIcon = document.getElementById('appIcon');
+
+let toastTimer = null;
+let serverActive = false;
+
+function showToast(msg, type='info'){
+    toastEl.textContent=msg;
+    toastEl.className='toast show '+type;
+    if(navigator.vibrate) navigator.vibrate(160);
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2800);
+}
+
+function getPredictionColor(periodNum){
+    const lastTwo = periodNum.slice(-2);
+    let sum = lastTwo.split("").map(Number).reduce((a,b)=>a+b,0);
+    if(sum>9) sum=String(sum).split("").map(Number).reduce((a,b)=>a+b,0);
+    let color='', colorClass='';
+    if(sum===0){ color='Violet-Green'; colorClass='violet'; }
+    else if(sum===5){ color='Violet-Red'; colorClass='violet'; }
+    else if(sum%2===0){ color='Green'; colorClass='green'; }
+    else{ color='Red'; colorClass='red'; }
+    return {color,colorClass,number:sum};
+}
+
+function updatePeriod(){
+    const now=new Date();
+    const year=now.getUTCFullYear();
+    const month=String(now.getUTCMonth()+1).padStart(2,'0');
+    const day=String(now.getUTCDate()).padStart(2,'0');
+    const hours=now.getUTCHours();
+    const minutes=now.getUTCMinutes();
+    const seconds=now.getUTCSeconds();
+    const totalMinutes = hours*60+minutes;
+    const periodNum = `${year}${month}${day}1000${10001+totalMinutes}`;
+    periodNumberEl.innerText = periodNum;
+    const prediction = getPredictionColor(periodNum);
+    predictionColor.innerText = prediction.color;
+    predictionNumber.innerText = prediction.number;
+    predictionBox.className = 'prediction-box '+prediction.colorClass;
+    const remain = 60-seconds;
+    timerText.innerText = `00:${String(remain%60).padStart(2,'0')}`;
+}
+
+serverBtn.addEventListener('click', ()=>{
+    serverActive = !serverActive;
+    if(serverActive){ showToast('Server Activated','success'); serverBtn.style.color='#00ff64'; }
+    else{ showToast('Server Deactivated','error'); serverBtn.style.color='#ff00ff'; }
+});
+
+adminBtn.addEventListener('click', adminPasswordCheck);
+adminLinkBtn.addEventListener('click', adminPasswordCheck);
+
+function adminPasswordCheck(){
+    const password = prompt('Enter Admin Password:');
+    if(password===''){
+        window.open('https://t.me/ARIFvai167','_blank');
+        showToast('Opening Admin Inbox...ok','success');
+    }else if(password!==null){ showToast(' Password নাই ok ক্লিক!','error'); }
+}
+
+appIcon.style.backgroundImage = 'url("https://i.supaimg.com/f366ce3f-20e6-48b5-a8ba-a5345275f095.jpg")';
+
+// ===== User Password Check via Firebase =====
+(async function userPasswordCheck(){
+    try{
+        const snapshot = await db.ref('userPassword/password').get();
+        const correctPassword = snapshot.exists()?snapshot.val():null;
+        if(!correctPassword){ showToast('Password not set! Contact Admin.'); return; }
+        let accessGranted=false;
+        while(!accessGranted){
+            const input = prompt('Enter User Password:');
+            if(input===null){ document.body.innerHTML='<h2 style="color:red;text-align:center;margin-top:50px;">Access Denied!</h2>'; break; }
+            else if(input===correctPassword){ accessGranted=true; document.getElementById('mainContainer').style.display='flex'; }
+            else showToast('Incorrect Password!');
+        }
+    }catch(err){ showToast('Error fetching password'); }
+})();
+
+document.addEventListener('DOMContentLoaded', ()=>{
+    setInterval(updatePeriod,1000);
+});
+</script>
+
+</body>
+</html>
